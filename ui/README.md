@@ -1,8 +1,10 @@
 # Alef UI
 
 Use these Svelte 5 components in a Vite or SvelteKit project. Import the theme once in the application or its root
-layout. It sets the page palette, typography, spacing and component styles. To match Toji, supply EB Garamond at
-weight 500. The theme uses a system serif font if the font is absent.
+layout. It sets the page palette, typography, spacing and component styles. The theme includes the regular and italic
+[Public Sans](https://github.com/uswds/public-sans) variable fonts from the Onyx site for weights 100 through 900. Keep
+the [SIL Open Font License](src/lib/fonts/public-sans-ofl.txt) with the fonts. The package includes the license in the
+theme stylesheet. For the product name, supply EB Garamond at weight 500 or use the system serif fallback.
 
 ```svelte
 <script lang="ts">

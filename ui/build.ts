@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process"
-import { cpSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { join, resolve } from "node:path"
 import pkg from "./package.json" with { type: "json" }
 
@@ -16,6 +16,9 @@ try {
     stdio: "inherit",
   })
   execFileSync(join(bin, "svelte-package"), [], { cwd, stdio: "inherit" })
+  const theme = join(cwd, "dist/theme.css")
+  const license = readFileSync("src/lib/fonts/public-sans-ofl.txt", "utf8")
+  writeFileSync(theme, `/*!\n${license}*/\n${readFileSync(theme, "utf8")}`)
   execFileSync("npm", ["pack", "--pack-destination", root], { cwd, stdio: "inherit" })
 } finally {
   rmSync(cwd, { recursive: true, force: true })

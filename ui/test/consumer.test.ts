@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
-import { cpSync, lstatSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { cpSync, globSync, lstatSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { join, resolve } from "node:path"
 import { test } from "node:test"
 import pkg from "../package.json" with { type: "json" }
@@ -30,4 +30,15 @@ test("A static SvelteKit page renders a linked headline, product actions and a t
   assert.match(html, /Sumi[\s\S]*<h1[^>]*>[\s\S]*<a href="#demo">SVGX<\/a>/)
   assert.match(html, /<button id="demo">Start<\/button>/)
   assert.match(html, /aria-label="Dark theme"/)
+  const assets = join(cwd, "build/_app/immutable/assets")
+  const css = globSync("*.css", { cwd: assets })
+    .map((file) => readFileSync(join(assets, file), "utf8"))
+    .join("")
+  assert.match(css, /--font-sans:\s*"?Public Sans/)
+  assert.match(css, /Copyright 2015 The Public Sans Project Authors/)
+  for (const name of ["public-sans", "public-sans-italic"]) {
+    const [file] = globSync(name + ".*.woff2", { cwd: assets })
+    assert(css.includes(file))
+    assert.deepEqual(readFileSync(join(assets, file)), readFileSync("src/lib/fonts/" + name + ".woff2"))
+  }
 })
