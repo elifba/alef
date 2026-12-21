@@ -13,10 +13,10 @@ Alef is the home of the shared interface and the planned portal for the Alef fam
 [Alef UI](ui/README.md) provides the landing page layout, logo motion, theme control and shared styles. It uses
 Svelte 5. Each application supplies its artwork, actions and navigation.
 
-Install the [versioned archive](https://github.com/roktas/alef/releases/tag/ui-v0.1.0) in a consumer project.
+Install the [versioned archive](https://github.com/roktas/alef/releases/tag/ui-v0.2.0) in a consumer project.
 
 ```sh
-npm install https://github.com/roktas/alef/releases/download/ui-v0.1.0/roktas-alef-ui-0.1.0.tgz
+npm install https://github.com/roktas/alef/releases/download/ui-v0.2.0/roktas-alef-ui-0.2.0.tgz
 ```
 
 ### Development
@@ -37,7 +37,7 @@ owns the consumer's dependencies. For example, from a Toji checkout with its web
 following command. Restart Vite to pick up the local package.
 
 ```sh
-npm --prefix .local/var/js install --offline --no-save ../alef/.local/var/js/roktas-alef-ui-0.1.0.tgz
+npm --prefix .local/var/js install --offline --no-save ../alef/.local/var/js/roktas-alef-ui-0.2.0.tgz
 ```
 
 The [UI license](ui/LICENSE) is GPL-3.0-only. The first components and styles come from
