@@ -18,7 +18,8 @@
       "types": "./dist/index.d.ts",
       "svelte": "./dist/index.js"
     },
-    "./theme.css": "./dist/theme.css"
+    "./theme.css": "./dist/theme.css",
+    "./landing.css": "./dist/landing.css"
   },
   "scripts": {
     "setup": "mkdir -p ../.local/var/js && cp package.json package-lock.json ../.local/var/js && npm ci --prefix ../.local/var/js",
