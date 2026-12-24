@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Hero, Theme } from "@roktas/alef-ui"
-  import "@roktas/alef-ui/theme.css"
+  import { Hero, Theme } from "@elifba/alef-ui"
+  import "@elifba/alef-ui/theme.css"
 </script>
 
 <Theme />

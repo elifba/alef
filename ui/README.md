@@ -8,8 +8,8 @@ theme stylesheet. For the product name, supply EB Garamond at weight 500 or use 
 
 ```svelte
 <script lang="ts">
-  import { Hero, Theme } from "@roktas/alef-ui"
-  import "@roktas/alef-ui/theme.css"
+  import { Hero, Theme } from "@elifba/alef-ui"
+  import "@elifba/alef-ui/theme.css"
   import Logo from "./Logo.svelte"
 </script>
 

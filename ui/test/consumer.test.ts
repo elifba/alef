@@ -21,8 +21,8 @@ test("A static SvelteKit page renders a linked headline, product actions and a t
     }),
   )
   const run = (tool: string, ...args: string[]) => execFileSync(tool, args, { cwd, stdio: "inherit" })
-  run("npm", "install", "--offline", "--no-audit", "--no-fund", join(root, `roktas-alef-ui-${pkg.version}.tgz`))
-  assert.equal(lstatSync(join(cwd, "node_modules/@roktas/alef-ui")).isSymbolicLink(), false)
+  run("npm", "install", "--offline", "--no-audit", "--no-fund", join(root, `elifba-alef-ui-${pkg.version}.tgz`))
+  assert.equal(lstatSync(join(cwd, "node_modules/@elifba/alef-ui")).isSymbolicLink(), false)
   const bin = join(cwd, "node_modules/.bin")
   run(join(bin, "svelte-check"), "--tsconfig", "./tsconfig.json", "--fail-on-warnings")
   run(join(bin, "vite"), "build")

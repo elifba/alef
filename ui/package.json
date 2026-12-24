@@ -1,10 +1,10 @@
 {
-  "name": "@roktas/alef-ui",
-  "version": "0.2.0",
+  "name": "@elifba/alef-ui",
+  "version": "0.3.0",
   "license": "GPL-3.0-only",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/roktas/alef.git",
+    "url": "git+https://github.com/elifba/alef.git",
     "directory": "ui"
   },
   "files": [
