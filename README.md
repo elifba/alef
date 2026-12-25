@@ -14,10 +14,10 @@ Alef is the home of the shared interface and the planned portal for the Alef fam
 button, theme-aware pictures, hero overlay, search, keyboard and focus helpers, bundled fonts and shared styles. It uses
 Svelte 5. Each application supplies its artwork, actions and navigation.
 
-Install the [versioned archive](https://github.com/elifba/alef/releases/tag/ui-v0.3.0) in a consumer project.
+Install the [versioned archive](https://github.com/elifba/alef/releases/tag/ui-v0.4.0) in a consumer project.
 
 ```sh
-npm install https://github.com/elifba/alef/releases/download/ui-v0.3.0/elifba-alef-ui-0.3.0.tgz
+npm install https://github.com/elifba/alef/releases/download/ui-v0.4.0/elifba-alef-ui-0.4.0.tgz
 ```
 
 ### Development
@@ -38,7 +38,7 @@ owns the consumer's dependencies. For example, from a Toji checkout with its web
 following command. Restart Vite to pick up the local package.
 
 ```sh
-npm --prefix .local/var/js install --offline --no-save ../alef/.local/var/js/elifba-alef-ui-0.3.0.tgz
+npm --prefix .local/var/js install --offline --no-save ../alef/.local/var/js/elifba-alef-ui-0.4.0.tgz
 ```
 
 The [UI license](ui/LICENSE) is GPL-3.0-only. The first components and styles come from
