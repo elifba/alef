@@ -17,8 +17,10 @@ try {
   })
   execFileSync(join(bin, "svelte-package"), [], { cwd, stdio: "inherit" })
   const theme = join(cwd, "dist/theme.css")
-  const license = readFileSync("src/lib/fonts/public-sans-ofl.txt", "utf8")
-  writeFileSync(theme, `/*!\n${license}*/\n${readFileSync(theme, "utf8")}`)
+  const licenses = ["public-sans-ofl.txt", "eb-garamond-ofl.txt"].map(
+    (name) => `/*!\n${readFileSync(join("src/lib/fonts", name), "utf8")}*/\n`,
+  )
+  writeFileSync(theme, `${licenses.join("")}${readFileSync(theme, "utf8")}`)
   execFileSync("npm", ["pack", "--pack-destination", root], { cwd, stdio: "inherit" })
 } finally {
   rmSync(cwd, { recursive: true, force: true })

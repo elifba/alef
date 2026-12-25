@@ -10,7 +10,8 @@ Alef is the home of the shared interface and the planned portal for the Alef fam
 
 ## Alef UI
 
-[Alef UI](ui/README.md) provides the landing page layout, logo motion, theme control and shared styles. It uses
+[Alef UI](ui/README.md) provides the landing page layout, logo motion, theme control and state, footer, icons, copy
+button, theme-aware pictures, hero overlay, search, keyboard and focus helpers, bundled fonts and shared styles. It uses
 Svelte 5. Each application supplies its artwork, actions and navigation.
 
 Install the [versioned archive](https://github.com/elifba/alef/releases/tag/ui-v0.3.0) in a consumer project.

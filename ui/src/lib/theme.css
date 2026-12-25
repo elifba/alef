@@ -15,6 +15,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "EB Garamond";
+  src: url("./fonts/eb-garamond.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
 @layer tokens {
   :root {
     color-scheme: light dark;
@@ -37,6 +45,11 @@
     --danger-fill: oklch(50.0336% 0.182051 29.5127);
     --danger: light-dark(var(--danger-fill), oklch(71.1607% 0.181221 22.8389));
     --shadow: light-dark(oklch(0% 0 none / 0.05), oklch(0% 0 none / 0.3));
+    --hero-glow: light-dark(oklch(95.0937% 0.077122 94.7289 / 0.4627), oklch(39.4907% 0.085496 314.3072 / 0.251));
+    --mark-passive: light-dark(oklch(86.6863% 0 none), oklch(44.1861% 0.014617 285.7864));
+    --code-keyword: light-dark(oklch(48.1894% 0.165257 8.598), oklch(78.7699% 0.12988 4.712));
+    --code-number: light-dark(oklch(47.4933% 0.137323 251.9601), oklch(81.9876% 0.095038 247.6869));
+    --code-string: light-dark(oklch(42.582% 0.073078 192.1643), oklch(83.1263% 0.078971 174.261));
     --gap: clamp(0.75rem, 0.6rem + 0.4vi, 1rem);
     --gutter: clamp(1rem, 0.6rem + 1.6vi, 1.75rem);
     --radius: 4px;
@@ -186,6 +199,9 @@
     .hero-mark {
       animation: logo-enter 1500ms var(--ease-out) both;
     }
+    :is(.brand, .home)[data-replay] > svg {
+      animation: logo-enter 1500ms var(--ease-out) both;
+    }
   }
   .theme {
     display: inline flex;
@@ -224,9 +240,142 @@
       }
     }
   }
+  @scope (.alef-footer) {
+    :scope {
+      display: block flex;
+      align-items: center;
+      justify-content: center;
+      margin-block-start: 2rem;
+      padding-block: 0.25rem;
+      border-block-start: 1px solid var(--divider);
+      background: var(--soft);
+      color: var(--muted);
+      font-size: var(--body);
+    }
+    a {
+      display: inline flex;
+      align-items: center;
+      min-block-size: 44px;
+      color: var(--accent);
+      font-variant-caps: all-small-caps;
+      font-synthesis: small-caps;
+      font-size: 1.15em;
+      font-weight: 650;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          color: var(--hover);
+        }
+      }
+      &:active {
+        color: var(--hover);
+      }
+    }
+  }
+  @scope (.alef-picture) {
+    :scope,
+    img {
+      display: block flow;
+      inline-size: 100%;
+      block-size: 100%;
+    }
+    img {
+      object-fit: contain;
+    }
+  }
+  .alef-copy {
+    @media (scripting: none) {
+      display: none;
+    }
+  }
+  @scope (.alef-search) {
+    :scope {
+      position: relative;
+      @media (scripting: none) {
+        display: none;
+      }
+    }
+    input {
+      margin: 0;
+      max-inline-size: 12rem;
+      border-color: var(--border);
+    }
+    .results {
+      position: absolute;
+      inset-block-start: 100%;
+      inset-inline-end: 0;
+      z-index: 2;
+      min-inline-size: 15rem;
+      max-block-size: 60svb;
+      overflow: auto;
+      background: var(--surface);
+      box-shadow: 0 6px 18px var(--shadow);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      a {
+        display: block flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+        min-block-size: 44px;
+        padding-inline: 0.75rem;
+        color: var(--ink);
+        text-decoration: none;
+        @media (hover: hover) and (pointer: fine) {
+          &:hover {
+            background: var(--tint);
+          }
+        }
+        &:focus-visible {
+          background: var(--tint);
+          outline-offset: -3px;
+        }
+        &:active {
+          background: var(--tint);
+        }
+      }
+      small {
+        color: var(--muted);
+      }
+      p {
+        padding-inline: 0.75rem;
+        color: var(--muted);
+      }
+    }
+  }
+  @scope (.alef-code) {
+    .tok-keyword,
+    .tok-operator,
+    .tok-typeName {
+      color: var(--code-keyword);
+    }
+    .tok-number,
+    .tok-propertyName,
+    .tok-attributeName {
+      color: var(--code-number);
+    }
+    .tok-string,
+    .tok-string2 {
+      color: var(--code-string);
+    }
+    .tok-tagName,
+    .tok-variableName,
+    .tok-definition {
+      color: var(--accent);
+    }
+    .tok-comment {
+      color: var(--muted);
+    }
+  }
 }
 
 @layer layouts {
+  @scope (html[data-keyboard="false"]) {
+    :focus-visible:not(input, select, textarea, [contenteditable]) {
+      outline: 2px solid transparent;
+    }
+  }
   .theme {
     @media (hover: hover) and (pointer: fine) {
       &:hover:not(:disabled) {

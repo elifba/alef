@@ -2,13 +2,14 @@
 
 <script lang="ts">
   import { onMount } from "svelte"
+  import { themeColors } from "./theme.svelte.js"
   let { storageKey = "alef:theme" }: { storageKey?: string } = $props()
   let dark = $state(false)
   function tint() {
     const theme = document.documentElement.dataset.theme
     dark = theme === "dark" || (theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches)
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
-    if (meta) meta.content = dark ? "#e5c39c" : "#800080"
+    if (meta) meta.content = dark ? themeColors.dark : themeColors.light
   }
   onMount(() => {
     try {
@@ -18,9 +19,20 @@
       // The system preference works without storage.
     }
     const system = matchMedia("(prefers-color-scheme: dark)")
+    const sync = (event: StorageEvent) => {
+      if (event.key !== storageKey) return
+      if (event.newValue === "light" || event.newValue === "dark")
+        document.documentElement.dataset.theme = event.newValue
+      else delete document.documentElement.dataset.theme
+      tint()
+    }
     tint()
     system.addEventListener("change", tint)
-    return () => system.removeEventListener("change", tint)
+    window.addEventListener("storage", sync)
+    return () => {
+      system.removeEventListener("change", tint)
+      window.removeEventListener("storage", sync)
+    }
   })
   function toggle() {
     const next = dark ? "light" : "dark"

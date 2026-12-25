@@ -1,8 +1,9 @@
 {
+  "$schema": "./.local/var/js/node_modules/oxlint/configuration_schema.json",
   "categories": { "correctness": "error", "suspicious": "warn" },
   "env": { "browser": true },
   "overrides": [
-    { "files": ["**/*.svelte"], "env": { "svelte": true } },
-    { "files": ["ui/test/**"], "env": { "node": true } }
+    { "files": ["**/*.svelte", "**/*.svelte.{js,ts}"], "env": { "svelte": true } },
+    { "files": ["ui/build.ts", "ui/test/**"], "env": { "node": true } }
   ]
 }
