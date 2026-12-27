@@ -1,21 +1,21 @@
 ---
-name: alef-ui
+name: alef
 description:
-  Visual, layout, typography, accessibility, and validation rules for interfaces built with @elifba/alef-ui. Use when
+  Visual, layout, typography, accessibility, and validation rules for interfaces built with @elifba/alef/ui. Use when
   building, styling, or reviewing web pages, landing sites, toolbars, buttons, disclosures, or components that consume
-  @elifba/alef-ui.
+  @elifba/alef/ui.
 ---
 
-# Alef UI
+# Alef
 
 Follow these shared visual and interaction rules when you build or revise a site or application that uses
-`@elifba/alef-ui`. Product-specific rules stay in each consumer repository.
+`@elifba/alef/ui`. Product-specific rules stay in each consumer repository.
 
 ## Shared package boundary
 
 - Reuse tokens, bundled fonts (`Public Sans`, `EB Garamond`), icons, components, and helpers (`moveTab`,
-  `trackInputModality`, `theme`) from `@elifba/alef-ui` before you add local copies.
-- Import `@elifba/alef-ui/landing.css` into a cascade layer (for example `layer(landing)`) when the consumer uses
+  `trackInputModality`, `theme`) from `@elifba/alef/ui` before you add local copies.
+- Import `@elifba/alef/ui/landing.css` into a cascade layer (for example `layer(landing)`) when the consumer uses
   `@layer`, so layer order decides overrides predictably.
 - Keep product-specific artwork, brand marks, and domain components inside the consumer repository.
 
@@ -45,7 +45,7 @@ Follow these shared visual and interaction rules when you build or revise a site
 - Keep disabled controls recognizable and readable.
 - Size icons that sit next to labels in font-relative units (`cap` or `em`) with `flex: none` and a `viewBox`, never in
   fixed `px`.
-- Disclosures must use `@elifba/alef-ui`'s `<Icon name="chevron" />` instead of faint Unicode punctuation such as `›`.
+- Disclosures must use `@elifba/alef/ui`'s `<Icon name="chevron" />` instead of faint Unicode punctuation such as `›`.
   Point the chevron down when closed and rotate it `180deg` when open. Keep label size, weight, and spacing unchanged
   across toggle states.
 

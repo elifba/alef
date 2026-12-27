@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
-import { moveTab } from "../src/lib/tabs.ts"
-import { trackInputModality } from "../src/lib/focus.ts"
+import { moveTab } from "../lib/ui/tabs.ts"
+import { trackInputModality } from "../lib/ui/focus.ts"
 
 interface FakeTab {
   focused: number

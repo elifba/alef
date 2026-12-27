@@ -4,6 +4,6 @@
   "env": { "browser": true },
   "overrides": [
     { "files": ["**/*.svelte", "**/*.svelte.{js,ts}"], "env": { "svelte": true } },
-    { "files": ["ui/build.ts", "ui/test/**"], "env": { "node": true } }
+    { "files": ["libexec/**", "test/**"], "env": { "node": true } }
   ]
 }

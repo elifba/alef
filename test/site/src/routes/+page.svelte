@@ -13,9 +13,9 @@
     theme,
     themeColors,
     trackInputModality,
-  } from "@elifba/alef-ui"
-  import "@elifba/alef-ui/theme.css"
-  import "@elifba/alef-ui/landing.css"
+  } from "@elifba/alef/ui"
+  import "@elifba/alef/ui/theme.css"
+  import "@elifba/alef/ui/landing.css"
 
   const items = [{ name: "Dots", href: "/examples/dots/", kind: "Example" }]
   let scheme = $derived(theme.current ?? resolveTheme())
