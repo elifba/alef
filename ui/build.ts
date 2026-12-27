@@ -6,7 +6,7 @@ import pkg from "./package.json" with { type: "json" }
 const root = resolve("../.local/var/js")
 const cwd = mkdtempSync(join(root, "ui."))
 try {
-  for (const file of ["src", "LICENSE", "README.md", "tsconfig.json"])
+  for (const file of ["src", "skills", "LICENSE", "README.md", "tsconfig.json"])
     cpSync(file, join(cwd, file), { recursive: true })
   const { scripts: _scripts, devDependencies: _dev, ...manifest } = pkg
   writeFileSync(join(cwd, "package.json"), JSON.stringify(manifest, null, 2) + "\n")

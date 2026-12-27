@@ -82,3 +82,9 @@ Product-specific logo artwork stays in each application repository.
 - `@elifba/alef-ui/landing.css`: Unlayered stacked landing page layout, skip link (`.skip`), hero radial glow, `Overlay`
   layering, button styles, header/icon sizing, footer surface, and `.example-index` table styles. Import it into a layer
   (for example `layer(landing)`) or link it directly in static sites.
+
+## Agent skill
+
+The package includes `skills/alef-ui/SKILL.md` with shared visual, layout, typography, accessibility, and browser
+measurement rules for interfaces built with `@elifba/alef-ui`. Consumer repositories can point their `AGENTS.md` to
+`node_modules/@elifba/alef-ui/skills/alef-ui/SKILL.md` so each project reads the rules matching its installed version.

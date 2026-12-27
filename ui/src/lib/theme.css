@@ -79,6 +79,7 @@
     background: var(--paper);
     accent-color: var(--accent);
     font-size: 100%;
+    -webkit-tap-highlight-color: transparent;
     &[data-theme="light"] {
       color-scheme: light;
       --glow-tight: 22%;

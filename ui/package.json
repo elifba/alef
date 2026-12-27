@@ -8,7 +8,8 @@
     "directory": "ui"
   },
   "files": [
-    "dist"
+    "dist",
+    "skills"
   ],
   "type": "module",
   "types": "./dist/index.d.ts",

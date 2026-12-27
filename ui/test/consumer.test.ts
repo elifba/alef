@@ -47,6 +47,10 @@ test("A static SvelteKit page renders shared components, fonts and licenses from
   assert.match(css, /--font-serif:\s*"?EB Garamond/)
   assert.match(css, /--hero-glow:/)
   assert.match(css, /--mark-passive:/)
+  assert.match(css, /grid-auto-columns:\s*minmax\(max-content,\s*1fr\)/)
+  assert.match(css, /border:\s*1px solid #0000|border:\s*1px solid transparent/)
+  const skill = readFileSync(join(cwd, "node_modules/@elifba/alef-ui/skills/alef-ui/SKILL.md"), "utf8")
+  assert.match(skill, /^---\nname:\s*alef-ui\b/)
   assert.match(css, /Copyright 2015 The Public Sans Project Authors/)
   assert.match(css, /Copyright 2017 The EB Garamond Project Authors/)
   for (const name of ["public-sans", "public-sans-italic", "eb-garamond"]) {
