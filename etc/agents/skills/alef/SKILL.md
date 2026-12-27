@@ -66,6 +66,10 @@ Follow these shared visual and interaction rules when you build or revise a site
   Derive tints and hover shades with `color-mix(in oklch, ...)`.
 - Use `--font-sans` for workspace and UI text, `--font-serif` for landing display headings, and `--font-mono` for code,
   identifiers, and monospace controls.
+- Style labeled button text with `--font-sans`, `font-size: var(--body)`, `font-weight: 600`, `line-height: 1.5`, and
+  `font-synthesis: none` (a quiet secondary landing action may use `font-weight: 500`).
+- Use only the product name for the home page `<title>` (`Toji`, `Sumi`), without a tagline or description. Format
+  subpage titles as `<Page> · <Product>` (`Docs · Sumi`, `Screencasts · Toji`).
 - Apply `font-variant-numeric: tabular-nums` to numbers, counts, indexes, dimensions, and numeric inputs so digit
   changes do not shift adjacent controls.
 - Keep links free of underlines. Identify links with color, hover emphasis, and visible keyboard focus.

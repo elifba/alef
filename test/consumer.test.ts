@@ -48,6 +48,7 @@ test("A static SvelteKit page renders shared components, fonts and licenses from
   assert.match(css, /--mark-passive:/)
   assert.match(css, /grid-auto-columns:\s*minmax\(max-content,\s*1fr\)/)
   assert.match(css, /border:\s*1px solid #0000|border:\s*1px solid transparent/)
+  assert.match(css, /font-size:\s*var\(--body/)
   const skill = readFileSync(join(cwd, "node_modules/@elifba/alef/skills/alef/SKILL.md"), "utf8")
   assert.match(skill, /^---\nname:\s*alef\n/)
   assert.match(css, /Copyright 2015 The Public Sans Project Authors/)

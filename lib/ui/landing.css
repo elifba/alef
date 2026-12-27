@@ -114,8 +114,10 @@ body:has(.intro) {
   min-block-size: 44px;
   padding-block: 0.65rem;
   padding-inline: 1.25rem;
-  font: inherit;
+  font-family: inherit;
+  font-size: var(--body, clamp(0.8125rem, 0.78rem + 0.08vi, 0.875rem));
   font-weight: 600;
+  line-height: 1.5;
   white-space: nowrap;
   border: 1px solid transparent;
   border-radius: var(--radius, 4px);
